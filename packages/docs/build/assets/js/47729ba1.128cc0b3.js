@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_headless_tree_docs=self.webpackChunk_headless_tree_docs||[]).push([[7652],{7757:e=>{e.exports=JSON.parse('{"name":"docusaurus-theme-search-algolia","id":"default"}')}}]);

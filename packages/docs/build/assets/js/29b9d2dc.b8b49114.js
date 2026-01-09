@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_headless_tree_docs=self.webpackChunk_headless_tree_docs||[]).push([[2954],{782:e=>{e.exports=JSON.parse('{"banner":"","breadcrumbs":true,"gitRefName":"master","minimal":false,"pluginId":"default","scopes":[]}')}}]);
