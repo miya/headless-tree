@@ -21,7 +21,7 @@ yarn-error.log*
 
 docs/6-changelog/*.md
 docs/5-contributing/1-overview.mdx
-
+ß
 static/llm-full.txt
 static/llms-full.txt
 static/llm.txt
