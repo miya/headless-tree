@@ -71,9 +71,16 @@ export const hotkeysCoreFeature: FeatureImplementation = {
         return;
       }
 
+      // On Android virtual keyboards, e.code is often empty or "Unidentified"
+      // while e.key contains the correct key name (e.g., "Enter")
+      const keyCode =
+        e.code && e.code !== "Unidentified" ? e.code : e.key || "";
+
+      console.log('e.code:', e.code, 'e.key:', e.key, 'using keyCode:', keyCode);
+
       data.current.pressedKeys ??= new Set();
-      const newMatch = !data.current.pressedKeys.has(e.code);
-      data.current.pressedKeys.add(e.code);
+      const newMatch = !data.current.pressedKeys.has(keyCode);
+      data.current.pressedKeys.add(keyCode);
 
       const hotkeyName = findHotkeyMatch(
         data.current.pressedKeys,
@@ -85,7 +92,7 @@ export const hotkeysCoreFeature: FeatureImplementation = {
       if (e.target instanceof HTMLInputElement) {
         // JS respects composite keydowns while input elements are focused, and
         // doesnt send the associated keyup events with the same key name
-        data.current.pressedKeys.delete(e.code);
+        data.current.pressedKeys.delete(keyCode);
       }
 
       if (!hotkeyName) return;
@@ -110,7 +117,10 @@ export const hotkeysCoreFeature: FeatureImplementation = {
 
     const keyup = (e: KeyboardEvent) => {
       data.current.pressedKeys ??= new Set();
-      data.current.pressedKeys.delete(e.code);
+      // On Android virtual keyboards, e.code is often empty or "Unidentified"
+      const keyCode =
+        e.code && e.code !== "Unidentified" ? e.code : e.key || "";
+      data.current.pressedKeys.delete(keyCode);
     };
 
     const reset = () => {
